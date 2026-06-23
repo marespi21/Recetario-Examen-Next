@@ -1,4 +1,4 @@
-# 🍳 RECETARIO
+# RECETARIO
 
 > A modern step-by-step recipe platform, designed so anyone can cook without complications.
 
@@ -8,18 +8,18 @@
 
 It works perfectly on mobile and desktop devices, and is optimized for fast loading thanks to Next.js and its intelligent rendering system.
 
-## ✨ Key Features
+## Key Features
 
-- **🔑 Secure Authentication**: Login/registration system with password hashing and sessions managed by NextAuth.
-- **❤️ Favorites System**: Save your favorite recipes and access them easily from your profile.
-- **📱 Responsive Design**: Perfectly adapted for mobile, tablets, and desktop.
-- **🖼️ Image Management**: Upload and optimize images using Cloudinary.
-- **👨‍💼 Admin Panel**: Admins can create, edit, and delete recipes in real-time.
-- **🔍 Organized Catalog**: Recipes categorized by type (breakfasts, main courses, desserts, etc.).
-- **📧 Email Notifications**: Email sending system for confirmations and notifications.
-- **⚡ Optimized Performance**: Compilation with Turbopack for ultra-fast development.
+- **Secure Authentication**: Login/registration system with password hashing and sessions managed by NextAuth.
+- **Favorites System**: Save your favorite recipes and access them easily from your profile.
+- **Responsive Design**: Perfectly adapted for mobile, tablets, and desktop.
+- **Image Management**: Upload and optimize images using Cloudinary.
+- **Admin Panel**: Admins can create, edit, and delete recipes in real-time.
+- **Organized Catalog**: Recipes categorized by type (breakfasts, main courses, desserts, etc.).
+- **Email Notifications**: Email sending system for confirmations and notifications.
+- **Optimized Performance**: Compilation with Turbopack for ultra-fast development.
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 ### Frontend
 - **Next.js 16** - React framework with SSR/SSG
@@ -41,7 +41,7 @@ It works perfectly on mobile and desktop devices, and is optimized for fast load
 - **bcryptjs** - Secure password hashing
 - **ESLint** - Linting and code quality
 
-## 📋 Prerequisites
+## Prerequisites
 
 Before getting started, make sure you have installed:
 
@@ -51,7 +51,7 @@ Before getting started, make sure you have installed:
 - **Cloudinary account** (for image management)
 - **Email account** (for nodemailer)
 
-## 🚀 Installation
+## Installation
 
 ### 1. Clone the repository
 
@@ -102,7 +102,7 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) in your browser. The server will automatically restart with changes.
 
-## 📚 Usage
+## Usage
 
 ### For Regular Users
 
@@ -127,7 +127,7 @@ If you want to test without configuration:
 3. Credentials will be pre-filled automatically
 4. Click "Log in"
 
-## 📂 Project Structure
+## Project Structure
 
 ```
 recetarioexamen/
@@ -180,7 +180,7 @@ recetarioexamen/
 └── README.md                         # This file
 ```
 
-## 🔌 API Endpoints
+## API Endpoints
 
 ### Authentication
 - `POST /api/auth/signin` - Login
@@ -202,7 +202,7 @@ recetarioexamen/
 ### Images
 - `POST /api/cloudinary/recipe-image` - Upload image to Cloudinary
 
-## 🐛 Development and Debugging
+## Development and Debugging
 
 ### View logs
 ```bash
@@ -226,14 +226,14 @@ rm -rf .next
 npm run dev
 ```
 
-## 🔐 Security
+## Security
 
 - Passwords are hashed with bcryptjs before being saved
 - Sessions are handled securely with NextAuth
 - Cloudinary credentials are protected in `.env.local`
 - Admin endpoints are protected with authentication
 
-## 📝 Available Scripts
+## Available Scripts
 
 | Script | Description |
 |--------|-------------|
@@ -242,7 +242,7 @@ npm run dev
 | `npm start` | Start production server |
 | `npm run lint` | Run ESLint |
 
-## 🤝 Contributing
+## Contributing
 
 Want to improve Recetario? Excellent! Here's how:
 
@@ -258,7 +258,7 @@ Want to improve Recetario? Excellent! Here's how:
 - Write descriptive commits
 - Test your changes before making a PR
 
-## 🐛 Bug Reports
+## Bug Reports
 
 If you find a bug:
 1. Check that a similar issue doesn't already exist
@@ -266,7 +266,7 @@ If you find a bug:
 3. Include steps to reproduce the problem
 4. Attach screenshots if necessary
 
-## 📖 Additional Documentation
+## Additional Documentation
 
 - [Next.js Docs](https://nextjs.org/docs)
 - [NextAuth.js Docs](https://next-auth.js.org)
@@ -274,13 +274,13 @@ If you find a bug:
 - [Tailwind CSS Docs](https://tailwindcss.com)
 - [Cloudinary Docs](https://cloudinary.com/documentation)
 
-## 📄 License
+## License
 
 This project is under the MIT license. Feel free to use, modify, and distribute it.
 
 ---
 
-## 💡 Useful Tips
+## Useful Tips
 
 - **Database problems?** Make sure MongoDB is running: `mongod`
 - **Cloudinary not working?** Check that the credentials in `.env.local` are correct
@@ -289,14 +289,4 @@ This project is under the MIT license. Feel free to use, modify, and distribute 
 
 ---
 
-## 👥 Team
-
-Made with ❤️ for all cooking lovers.
-
----
-
-**Questions?** Open an issue or contact the team. Welcome to Recetario! 🥘
-
-
-
-
+**Questions?** Open an issue or contact the team. Welcome to Recetario!
