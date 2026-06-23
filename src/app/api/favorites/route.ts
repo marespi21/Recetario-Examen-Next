@@ -1,4 +1,5 @@
-// API de favoritos — agregar o quitar una receta de favoritos (requiere sesión).
+// el FavoriteButton (el cora de las tarjetas) le pega a esta ruta cuando le dan clic
+// si no esta logueado responde 401 y el boton de react lo manda pa /login
 
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
@@ -16,6 +17,7 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: "Falta recipeId" }, { status: 400 });
     }
 
+    // toggleFavorite ya se encarga de saber si toca quitarlo o agregarlo
     const result = await toggleFavorite(session.user.id, recipeId);
     return NextResponse.json(result);
 }

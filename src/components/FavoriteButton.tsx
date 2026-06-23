@@ -1,28 +1,32 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 
+
 type Props = {
-  recipeId: string;
+  productId?: string;
+  recipeId?: string;
   isFavorite?: boolean;
   variant?: "overlay" | "inline";
 };
 
 export default function FavoriteButton({
+  productId,
   recipeId,
-  isFavorite = false,
+  isFavorite,
   variant = "overlay",
 }: Props) {
   const { data: session, status } = useSession();
   const router = useRouter();
-  const [liked, setLiked] = useState(isFavorite);
+  const [internalLiked, setInternalLiked] = useState<boolean>(isFavorite ?? false);
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    setLiked(isFavorite);
-  }, [isFavorite]);
+  // If `isFavorite` is provided, treat the component as controlled;
+  // otherwise use internal state.
+  const isControlled = isFavorite !== undefined;
+  const liked = isControlled ? isFavorite! : internalLiked;
 
   async function handleClick(e: React.MouseEvent) {
     e.preventDefault();
@@ -37,10 +41,16 @@ export default function FavoriteButton({
 
     setLoading(true);
     try {
+      const id = productId ?? recipeId;
+      if (!id) {
+        console.error("FavoriteButton: no id provided");
+        return;
+      }
+
       const res = await fetch("/api/favorites", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ recipeId }),
+        body: JSON.stringify({ recipeId: id }),
       });
 
       if (!res.ok) {
@@ -49,7 +59,14 @@ export default function FavoriteButton({
       }
 
       const data = await res.json();
-      setLiked(Boolean(data.isFavorite));
+      // optimistic update for immediate feedback
+      setInternalLiked(Boolean(data.isFavorite));
+      // refresh parent/server data so controlled parents update
+      try {
+        router.refresh();
+      } catch {
+        // ignore if refresh not available
+      }
     } finally {
       setLoading(false);
     }
@@ -66,7 +83,7 @@ export default function FavoriteButton({
       type="button"
       onClick={handleClick}
       disabled={loading}
-      aria-label={liked ? "Quitar de favoritos" : "Agregar a favoritos"}
+      aria-label={liked ? ("removeFromFavorites") : ("addToFavorites")}
       aria-pressed={liked}
       className={variant === "overlay" ? overlayClass : inlineClass}
     >
@@ -89,7 +106,7 @@ export default function FavoriteButton({
         </svg>
       )}
       {variant === "inline" && (
-        <span>{liked ? "Quitar de favoritos" : "Agregar a favoritos"}</span>
+        <span>{liked ? ("removeFromFavorites") : ("addToFavorites")}</span>
       )}
     </button>
   );

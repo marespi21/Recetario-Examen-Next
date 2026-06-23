@@ -1,3 +1,4 @@
+// guarda que receta marco como favorita cada usuario (antes era productId, ahora recipeId)
 import mongoose, { Schema, Document } from "mongoose";
 
 export interface IFavorite extends Document {

@@ -1,4 +1,5 @@
-// API de una receta puntual — editar y eliminar (solo admin).
+// editar y borrar una receta puntual, el [id] de la carpeta es el id de mongo
+// en esta version de next el params viene como promesa, toca hacerle await antes de usarlo
 
 import { NextResponse } from "next/server";
 import { updateRecipe, deleteRecipe } from "@/services/recipeService";
@@ -22,6 +23,7 @@ export async function PUT(request: Request, { params }: Params) {
     }
 }
 
+// no uso el request aca, por eso le puse _request (asi no me sale el warning de variable sin usar)
 export async function DELETE(_request: Request, { params }: Params) {
     const session = await requireAdmin();
     if (!session) return unauthorizedResponse();

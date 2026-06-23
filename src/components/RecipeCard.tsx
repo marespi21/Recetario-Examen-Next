@@ -1,5 +1,8 @@
 "use client";
 
+// la tarjetita de cada receta, esto reemplaza al ProductCard de la tienda
+// la usan tanto la home como favoritos, por eso recibe todo por props y no trae nada solo
+
 import Link from "next/link";
 import { getImageUrl } from "@/lib/imageUrl";
 import FavoriteButton from "@/components/FavoriteButton";
@@ -10,7 +13,7 @@ type Props = {
   image: string;
   prepTime: string;
   difficulty: string;
-  isFavorite?: boolean;
+  isFavorite?: boolean; // si no le mando nada asumo que no es favorita
 };
 
 export default function RecipeCard({ id, name, image, prepTime, difficulty, isFavorite = false }: Props) {
@@ -26,10 +29,12 @@ export default function RecipeCard({ id, name, image, prepTime, difficulty, isFa
           <div className="absolute inset-0 bg-gradient-to-t from-mars-bg/70 via-transparent to-transparent pointer-events-none" />
         </Link>
 
+        {/* la dificultad va arriba a la izquierda como una etiqueta */}
         <span className="absolute top-4 left-4 text-[0.625rem] tracking-[0.18em] uppercase text-mars-gold-light/90 px-3 py-1 border border-mars-gold/20 bg-mars-bg/60 backdrop-blur-sm rounded-sm pointer-events-none">
           {difficulty}
         </span>
 
+        {/* el corazoncito de favoritos va arriba a la derecha, encima de la foto */}
         <div className="absolute top-4 right-4 z-10">
           <FavoriteButton recipeId={id} isFavorite={isFavorite} />
         </div>
